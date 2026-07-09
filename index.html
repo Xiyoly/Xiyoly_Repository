@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LayerSplit Studio｜平面图层拆分工具</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav"><strong>LayerSplit Studio</strong><span>PNG / JPG / GIF 图层拆分原型</span></nav>
+    <section class="hero-grid">
+      <div>
+        <p class="eyebrow">浏览器本地处理 · 无需上传服务器</p>
+        <h1>把平面设计图拆成可下载的透明图层</h1>
+        <p class="lead">适合将海报、Banner、UI 截图等常见图片按颜色、透明度或选区粗拆为 PNG 图层，并生成一份需求清单，方便后续接入 AI 分割、PSD 导出或团队协作流程。</p>
+        <div class="hero-actions"><a href="#tool" class="button primary">开始拆分</a><a href="#requirements" class="button ghost">完善需求</a></div>
+      </div>
+      <div class="panel checklist">
+        <h2>先确认这些工具选项</h2>
+        <ul>
+          <li>是否需要自动识别文字、人物、Logo、背景？</li>
+          <li>导出格式只要 PNG，还是需要 SVG / PSD / ZIP？</li>
+          <li>GIF 是只拆首帧，还是每一帧都要拆？</li>
+          <li>是否允许使用云端 AI 提升拆分精度？</li>
+        </ul>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="requirements" class="section">
+      <div class="section-title">
+        <p class="eyebrow">需求完善问卷</p>
+        <h2>选择你的工作流要求</h2>
+        <p>这些选项会同步生成一份需求摘要，便于你和开发者确认下一步版本范围。</p>
+      </div>
+      <form id="requirementsForm" class="requirements-grid">
+        <label class="field"><span>拆分目标</span><select name="goal"><option>快速拆出背景/主体/装饰元素</option><option>按颜色区域拆分为多个图层</option><option>为设计复刻准备可编辑素材</option><option>批量处理电商/社媒图片</option></select></label>
+        <label class="field"><span>输入格式</span><select name="input"><option>PNG、JPG、GIF</option><option>只需要 PNG/JPG</option><option>还需要 WebP / BMP</option><option>后续要支持 PSD / AI</option></select></label>
+        <label class="field"><span>拆分方式</span><select name="mode"><option>按颜色聚类自动拆分</option><option>按透明度/背景拆分</option><option>手动框选区域拆分</option><option>云端 AI 语义分割</option></select></label>
+        <label class="field"><span>导出内容</span><select name="export"><option>多个透明 PNG 图层</option><option>PNG 图层 + ZIP 打包</option><option>PSD 分层文件</option><option>图层 JSON 元数据</option></select></label>
+        <label class="field"><span>隐私要求</span><select name="privacy"><option>必须纯本地浏览器处理</option><option>可选择云端 AI 处理</option><option>企业私有化部署</option></select></label>
+        <label class="field"><span>精度优先级</span><select name="quality"><option>速度优先，允许粗拆</option><option>边缘更干净，处理慢一点</option><option>像素级精修，可手动修正</option></select></label>
+      </form>
+      <div class="summary-card"><h3>需求摘要</h3><pre id="requirementSummary"></pre></div>
+    </section>
+
+    <section id="tool" class="section tool-layout">
+      <div class="panel upload-card">
+        <p class="eyebrow">在线拆分工具</p>
+        <h2>上传图片并选择拆分策略</h2>
+        <label class="dropzone" for="fileInput"><input id="fileInput" type="file" accept="image/png,image/jpeg,image/gif" /><span>点击选择 PNG / JPG / GIF</span><small>图片仅在你的浏览器中处理；GIF 当前以浏览器解码出的首帧为准。</small></label>
+        <div class="controls">
+          <label>拆分策略<select id="splitMode"><option value="color">按主色聚类</option><option value="alpha">按透明/非透明区域</option><option value="brightness">按明暗层级</option></select></label>
+          <label>图层数量<input id="layerCount" type="range" min="2" max="8" value="4" /><b id="layerCountValue">4</b></label>
+          <label>容差/柔和度<input id="tolerance" type="range" min="8" max="96" value="36" /><b id="toleranceValue">36</b></label>
+          <button id="splitButton" class="button primary" type="button" disabled>生成图层</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="canvas-wrap"><canvas id="sourceCanvas"></canvas><p id="emptyState">上传图片后会在这里预览原图</p></div>
+        <div><div class="result-head"><h3>拆分结果</h3><button id="downloadAll" class="button ghost" type="button" disabled>下载全部 PNG</button></div><div id="layers" class="layers"></div></div>
+      </div>
+    </section>
+  </main>
+  <footer>LayerSplit Studio 原型站点 · 下一步可接入 OpenCV/AI 分割与 ZIP/PSD 导出。</footer>
+  <script src="script.js"></script>
+</body>
+</html>
